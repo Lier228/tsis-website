@@ -94,6 +94,7 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
     close: string;
     prev: string;
     next: string;
+    counterOf: (a: number, n: number) => string;
     items: { caption: string; alt: string }[];
   };
   contact: {

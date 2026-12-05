@@ -1,12 +1,24 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, Mail, Target } from 'lucide-react';
 import { useLocale } from '@/content/LocaleContext';
 import { VinylPlayer } from './VinylPlayer';
+
 export function Hero() {
   const { t } = useLocale();
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
     <section id="home" className="pt-28 pb-16 md:pt-36 md:pb-24">
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-        <div className="animate-fade-up">
+        <div className={reduced ? '' : 'animate-fade-up'}>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs font-medium text-accent">
             <Target className="h-3.5 w-3.5" aria-hidden="true" />
             {t.hero.goal}
@@ -36,7 +48,10 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="animate-fade-up lg:mt-12" style={{ animationDelay: '150ms' }}>
+        <div
+          className={reduced ? 'lg:mt-12' : 'animate-fade-up lg:mt-12'}
+          style={reduced ? undefined : { animationDelay: '150ms' }}
+        >
           <VinylPlayer />
         </div>
       </div>

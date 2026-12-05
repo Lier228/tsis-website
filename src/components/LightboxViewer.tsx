@@ -13,9 +13,11 @@ interface LightboxViewerProps {
   index: number;
   onClose: () => void;
   onNavigate: (index: number) => void;
+  // "sketch" renders "Sketch 4 of 8"; "angle" renders the localized angle label.
+  counterKind: 'sketch' | 'angle';
 }
 
-export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxViewerProps) {
+export function LightboxViewer({ items, index, onClose, onNavigate, counterKind }: LightboxViewerProps) {
   const { t } = useLocale();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -28,9 +30,15 @@ export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxVi
     (next: number) => {
       if (next === index) return;
       pendingRef.current = next;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        onNavigate(next);
+        pendingRef.current = null;
+        setFading(false);
+        return;
+      }
       setFading(true);
     },
-    [index]
+    [index, onNavigate]
   );
 
   // After the fade-out completes, swap the image and fade back in.
@@ -46,6 +54,8 @@ export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxVi
   }, [fading, onNavigate]);
 
   useEffect(() => {
+    // Capture the opener on mount only — after that, document.activeElement
+    // follows the Prev/Next buttons and would steal Escape's return target.
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     document.body.style.overflow = 'hidden';
@@ -85,7 +95,8 @@ export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxVi
       document.body.style.overflow = '';
       opener?.focus();
     };
-  }, [index, items.length, onClose, navigate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, items.length, onClose]);
 
   if (!item) return null;
 
@@ -101,6 +112,11 @@ export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxVi
     }
   };
 
+  const counter =
+    counterKind === 'sketch'
+      ? t.sketches.counterOf(index + 1, items.length)
+      : t.gallery.angleOf(index + 1, items.length);
+
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-900/95 p-4 sm:p-8"
@@ -111,7 +127,7 @@ export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxVi
       ref={dialogRef}
     >
       <div
-        className="relative flex max-h-full w-full max-w-4xl flex-col items-center"
+        className="viewer-pop relative flex max-h-full w-full max-w-4xl flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -144,9 +160,7 @@ export function LightboxViewer({ items, index, onClose, onNavigate }: LightboxVi
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <span className="min-w-20 text-center text-xs text-paper-400">
-              {t.gallery.angleOf(index + 1, items.length)}
-            </span>
+            <span className="min-w-20 text-center text-xs text-paper-400">{counter}</span>
             <button
               onClick={() => navigate(index === items.length - 1 ? 0 : index + 1)}
               aria-label={t.gallery.next}

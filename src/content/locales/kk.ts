@@ -2,7 +2,7 @@ import type { Dict } from '../types';
 
 const kk: Dict = {
   meta: {
-    title: 'Мадияр Семей — Junior Java Backend разработчик',
+    title: 'Мадияр Семей — Junior Java Backend әзірлеуші',
     description:
       'Мадияр Семейдің портфолиосы, junior Java backend әзірлеуші. Spring Boot, PostgreSQL және REST API жобалары, бастапқы коды GitHubте.',
   },
@@ -19,9 +19,9 @@ const kk: Dict = {
   },
   hero: {
     name: 'Мадияр Семей',
-    role: 'Junior Java Backend разработчик',
+    role: 'Junior Java Backend әзірлеуші',
     intro:
-      'Мен Java және Spring Boot негізінде backend қызметтерін жазамын: таза REST API, PostgreSQL-дегі деректер және маңызды нәрселерді тесттеу. Алғашқы backend стажировкамды іздеп жүрмін.',
+      'Мен Java және Spring Boot негізінде backend қызметтерін жазамын: таза REST API, PostgreSQL-дегі деректер және маңызды нәрселерді тесттеу. Java backend стажировкасын іздеп жүрмін.',
     viewProjects: 'Жобаларды көру',
     contact: 'Байланысу',
     goal: 'Мақсат: Java backend стажировкасын табу',
@@ -154,6 +154,7 @@ const kk: Dict = {
     close: 'Көрінісін жабу',
     prev: 'Алдыңғы эскиз',
     next: 'Келесі эскиз',
+    counterOf: (a: number, n: number) => `${a} эскиз, барлығы ${n}`,
     items: [
       { caption: 'Эскиз 1', alt: 'Эскиз 1 — скетчбукымдағы қарындашпен салынған сурет' },
       { caption: 'Эскиз 2', alt: 'Эскиз 2 — скетчбукымдағы қарындашпен салынған сурет' },

@@ -62,6 +62,27 @@ body {
   }
 }
 
+.viewer-pop {
+  animation: viewerPop 0.25s ease-out both;
+}
+
+@keyframes viewerPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-pop {
+    animation: none;
+  }
+}
+
 .grooves {
   background-image: repeating-radial-gradient(
     circle at center,

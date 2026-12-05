@@ -67,6 +67,19 @@ export function SiteHeader() {
     { id: 'contact', label: t.nav.contact },
   ];
 
+  // Scroll first, then update the hash without jumping, then close the menu —
+  // closing before the scroll starts would cancel smooth scrolling.
+  const handleMobileNav = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    }
+    window.history.replaceState(null, '', `#${id}`);
+    setMenuOpen(false);
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
@@ -123,7 +136,7 @@ export function SiteHeader() {
               <a
                 key={id}
                 href={`#${id}`}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleMobileNav(e, id)}
                 className="block rounded-lg px-3 py-2.5 text-base font-medium text-ink-700 hover:bg-paper-100"
               >
                 {label}

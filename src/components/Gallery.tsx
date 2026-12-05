@@ -7,7 +7,11 @@ import { LightboxViewer, type ViewerItem } from './LightboxViewer';
 export function Gallery() {
   const { t } = useLocale();
   const ref = useReveal<HTMLDivElement>();
-  const [viewer, setViewer] = useState<{ items: ViewerItem[]; index: number } | null>(null);
+  const [viewer, setViewer] = useState<{
+    items: ViewerItem[];
+    index: number;
+    kind: 'sketch' | 'angle';
+  } | null>(null);
 
   const openWork = (workId: (typeof galleryWorks)[number]['id'], angle: number) => {
     const work = galleryWorks.find((w) => w.id === workId)!;
@@ -16,7 +20,7 @@ export function Gallery() {
       alt: t.gallery.works[workId].angles[i],
       caption: `${t.gallery.works[workId].title} — ${t.gallery.angleOf(i + 1, work.angles.length)}`,
     }));
-    setViewer({ items, index: angle });
+    setViewer({ items, index: angle, kind: 'angle' });
   };
 
   const openSketch = (i: number) => {
@@ -25,7 +29,7 @@ export function Gallery() {
       alt: t.sketches.items[idx].alt,
       caption: t.sketches.items[idx].caption,
     }));
-    setViewer({ items, index: i });
+    setViewer({ items, index: i, kind: 'sketch' });
   };
 
   return (
@@ -99,6 +103,7 @@ export function Gallery() {
           index={viewer.index}
           onClose={() => setViewer(null)}
           onNavigate={(i) => setViewer((v) => (v ? { ...v, index: i } : v))}
+          counterKind={viewer.kind === 'sketch' ? 'sketch' : 'angle'}
         />
       )}
     </section>

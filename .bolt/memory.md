@@ -2,38 +2,41 @@
 
 ## Product intent & audience
 
-- Static portfolio for Madiyar Semey, junior Java backend developer, targeting recruiters and technical reviewers for internship applications (TSIS #01 Iteration 1).
-- Single-page React + TypeScript + Vite site; deploy target is static upload to InfinityFree. No backend, auth, analytics, or contact-form dependencies — contact via email/GitHub links.
+- Static portfolio for Madiyar Semey, junior Java backend developer, targeting recruiters and technical reviewers for internship applications.
+- Single-page React + TypeScript + Vite site; static deploy to InfinityFree. No backend, auth, analytics, or contact form — contact via email/GitHub links.
 - Sections: Hero (name, role, intro, CTAs) → Projects (3) → Experience & Education → Creative Work (3D gallery + sketches) → Contact & Privacy.
-- Three projects with fixed repo links: Learning Platform Backend (BITLAB internship, Spring Boot/PostgreSQL), Ranobe Reader (individual BITLAB project), University System (team OOP academic project) — repos under github.com/Lier228.
+- Three fixed projects: Learning Platform Backend (BITLAB internship, Spring Boot/PostgreSQL), Ranobe Reader (individual BITLAB project), University System (team OOP academic) — repos under github.com/Lier228.
+- Trilingual site (KK/RU/EN) — all locale content maintained across changes.
 
 ## Brand personality & voice
 
 - Editorial, honest, scannable; no invented metrics, claims, or credits.
-- Learning entries (OOP, Go course, 3D modeling) framed as learning areas, not KBTU subjects; internship goal stated explicitly.
-- Privacy notice reflects actual behavior only. Translations are first-pass pending owner review.
+- Bio wording finalized: "a Java backend internship" (not "my first internship") in all three languages.
+- Kazakh title/hero must not use the Russian "разработчик" — fixed; watch for similar language bleed.
+- Privacy notice reflects actual behavior only. Translations remain first-pass pending owner review.
 
 ## Visual design & UX direction
 
-- Distinctive editorial style: strong typography, intentional spacing, large imagery in Creative Work as the visual focus.
-- Gallery: deliberate entrance animation; card→enlarged-view smooth transition; crossfade between angles; touch swipe, arrow keys, visible Prev/Next/Close; Escape closes and focus returns to originating card; sketches shown at source aspect ratios.
-- Vinyl card: styled sleeve, visible grooves, center label; CSS sleeve until approved cover art. Official Spotify embed for playlist 1DMis2bBTWTRnCyBdHa0nW, opt-in load, silent start, spins only while playback confirmed by provider; stops on pause/end/error; "Open in Spotify" fallback.
-- Reduced-motion respected; semantic HTML, visible focus, contrast, descriptive alt text; usable at 360/768/1440px.
-- Hero: vinyl card beside intro on desktop, below on mobile.
+- Distinctive editorial style: strong typography, intentional spacing, large imagery in Creative Work.
+- Gallery viewer: opener captured once at open; Escape returns focus to that card; focus stays on Prev/Next while browsing. Sketches labeled "Sketch N of 8" (localized, `counterOf` key); 3D works use angle labels via `counterKind`.
+- Motion: thumbnail "pop" opening into viewer, crossfade between angles, hero fade-up entrance — all skipped under reduced motion.
+- Vinyl card: styled sleeve, visible grooves, center label; official Spotify embed for playlist 1DMis2bBTWTRnCyBdHa0nW, opt-in load, "Open in Spotify" fallback.
+- Reduced-motion respected; semantic HTML, visible focus, contrast, descriptive alt text; usable at 360/768/1440px (3D grid 1→3 columns, sketches 2→4, header menu mobile-only, vinyl stacks below intro until 768px).
 
 ## Decisions, constraints & rationale
 
-- All image paths centralized in `src/assets.ts` (asset manifest) so the owner can swap 20 SVG placeholders (3 3D covers × 4 angles + 8 sketches) for real artwork; captions/alt live in the three locale files. Replacement images must not be sourced externally.
-- Exclude private data: phone numbers, student IDs, grades, private photos, résumé, certificate scans.
-- Locale selector (KK/RU/EN) persists choice, updates document lang/title/description, preserves current section.
-- Tooling: typecheck/lint/build all pass (2 benign lint warnings); `dist/` ready for InfinityFree. Browser visual testing not possible in this environment.
-- README documents layout/commands/asset swap; AGENTS.md covers scope, conventions, acceptance checks.
+- Spotify vinyl spin driven by iframe API `playback_update`: spins only when `isPaused === false && isBuffering === false`; stops on pause/buffering/end/error. Load failure keeps a distinct loading state then restores the load button for retry.
+- Mobile menu links: scroll to section → update URL hash → close menu (was: close on tap, blocking scroll).
+- All image paths centralized in `src/assets.ts`; 20 SVG placeholders (3 covers × 4 angles + 8 sketches); captions/alt in locale files. Sketches numbered 01–08; replacements must not be externally sourced.
+- Attached renders did not reach the project — Woodland Cabin (1), Winter Village (3), Music Room (1) renders + all 8 sketches recorded as missing in README open items; placeholders kept.
+- Exclude private data: phone, student IDs, grades, private photos, résumé, certificate scans.
+- Locale selector persists choice, updates document lang/title/description, preserves section.
+- Tooling: typecheck/lint/build pass; `dist/` ready for InfinityFree. Browser visual testing not possible in this environment.
 - Keep `.bolt/prompt` global instructions (JSX/Tailwind/Lucide, `@/` alias) authoritative without duplication.
 
 ## Open questions & assumptions
 
-- Gallery assets pending upload (all 20 images are placeholders).
+- Attached artwork still pending upload: three named renders + eight sketches (README list ready for owner).
 - Source/publication rights for reused 3D models/textures need checking before launch.
-- Vinyl sleeve cover art pending approval.
 - KK/RU/EN translations pending owner review.
-- Layout and viewer behavior need visual verification in a preview/browser.
+- Needs real-browser testing: touch swipe feel, hash-scroll behavior on device, and Spotify retry path under actual playback blocking (coded, untested live).

@@ -19,7 +19,7 @@ export default {
     name: 'Madiyar Semey',
     role: 'Junior Java Backend Developer',
     intro:
-      'I build backend services in Java and Spring Boot, with a focus on clean REST APIs, relational data in PostgreSQL, and testing the things that matter. I am looking for my first backend internship.',
+      'I build backend services in Java and Spring Boot, with a focus on clean REST APIs, relational data in PostgreSQL, and testing the things that matter. I am looking for a Java backend internship.',
     viewProjects: 'View projects',
     contact: 'Contact',
     goal: 'Goal: find a Java backend internship',
@@ -153,6 +153,7 @@ export default {
     close: 'Close viewer',
     prev: 'Previous sketch',
     next: 'Next sketch',
+    counterOf: (a: number, n: number) => `Sketch ${a} of ${n}`,
     items: [
       { caption: 'Sketch 1', alt: 'Sketch 1 — pencil drawing from my sketchbook' },
       { caption: 'Sketch 2', alt: 'Sketch 2 — pencil drawing from my sketchbook' },

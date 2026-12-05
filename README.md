@@ -72,7 +72,14 @@ by the owner yet**. When editing, keep the three files structurally identical �
 ## Known gaps / to review before publication
 
 - Gallery and sketch images are generated SVG placeholders; real renders and
-  scans have not been uploaded yet.
+  scans have not been uploaded yet. Specifically still missing (named in the
+  owner's asset plan):
+  - Woodland Cabin — render 1 (cover + angle group)
+  - Winter Village at Night — render 3 (cover + angle group)
+  - Music Room Interior — render 1 (cover + angle group)
+  - All eight sketch scans (to be placed in 01–08 order, with accurate
+    localized captions once the files arrive; captions are placeholder text
+    until then).
 - Source and publication rights for reused 3ds Max models, textures, posters,
   and screen artwork still need checking.
 - Vinyl sleeve artwork not yet supplied; CSS stand-in is in place.

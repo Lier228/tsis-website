@@ -21,7 +21,7 @@ const ru: Dict = {
     name: 'Мадияр Семей',
     role: 'Младший Java-разработчик (backend)',
     intro:
-      'Пишу backend-сервисы на Java и Spring Boot: чистые REST API, данные в PostgreSQL и тесты для действительно важного. Ищу свою первую стажировку в backend-разработке.',
+      'Пишу backend-сервисы на Java и Spring Boot: чистые REST API, данные в PostgreSQL и тесты для действительно важного. Ищу стажировку по Java backend.',
     viewProjects: 'Посмотреть проекты',
     contact: 'Связаться',
     goal: 'Цель: найти стажировку по Java backend',
@@ -154,6 +154,7 @@ const ru: Dict = {
     close: 'Закрыть просмотр',
     prev: 'Предыдущий скетч',
     next: 'Следующий скетч',
+    counterOf: (a: number, n: number) => `Скетч ${a} из ${n}`,
     items: [
       { caption: 'Скетч 1', alt: 'Скетч 1 — карандашный рисунок из моего скетчбука' },
       { caption: 'Скетч 2', alt: 'Скетч 2 — карандашный рисунок из моего скетчбука' },

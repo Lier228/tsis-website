@@ -19,20 +19,40 @@ interface SpotifyIframeController {
   addListener(event: string, cb: (payload?: unknown) => void): void;
 }
 
+interface PlaybackUpdate {
+  data: {
+    isPaused: boolean;
+    isBuffering: boolean;
+    position: number;
+    duration: number;
+  };
+}
+
 export function VinylPlayer() {
   const { t } = useLocale();
   const [loaded, setLoaded] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [loading, setLoading] = useState(false);
   const embedHostRef = useRef<HTMLDivElement>(null);
   const createdRef = useRef(false);
 
   const loadPlayer = () => {
-    if (createdRef.current) return;
-    createdRef.current = true;
-    setLoaded(true);
+    if (loading) return;
+    setLoading(true);
 
     const host = embedHostRef.current;
-    if (!host) return;
+    if (!host) {
+      setLoading(false);
+      return;
+    }
+
+    const fail = () => {
+      setPlaying(false);
+      setLoaded(false);
+      setLoading(false); // the Load button returns so the visitor can retry
+      createdRef.current = false;
+    };
+
     const el = document.createElement('div');
     el.style.width = '100%';
     el.style.height = '152px';
@@ -41,14 +61,19 @@ export function VinylPlayer() {
     const script = document.createElement('script');
     script.src = 'https://open.spotify.com/embed/iframe-api/v1';
     script.async = true;
-    script.onerror = () => setLoaded(false);
+    script.onerror = fail;
     window.onSpotifyIframeApiReady = (api) => {
       api.createController(el, { uri: 'spotify:playlist:1DMis2bBTWTRnCyBdHa0nW' }, (controller) => {
+        createdRef.current = true;
+        setLoaded(true);
+        setLoading(false);
+        // Spin only during confirmed playback: not paused and not buffering.
         controller.addListener('playback_update', (payload) => {
-          const data = (payload as { data?: { isPlaying?: boolean } })?.data;
-          setPlaying(Boolean(data?.isPlaying));
+          const update = (payload as { data?: PlaybackUpdate['data'] })?.data;
+          if (!update) return;
+          setPlaying(!update.isPaused && !update.isBuffering);
         });
-        controller.addListener('error', () => setPlaying(false));
+        controller.addListener('error', fail);
       });
     };
     document.body.appendChild(script);
@@ -90,9 +115,10 @@ export function VinylPlayer() {
             {!loaded && (
               <button
                 onClick={loadPlayer}
-                className="rounded-full bg-ink-900 px-5 py-2 text-sm font-semibold text-paper-50 transition-colors hover:bg-ink-700"
+                disabled={loading}
+                className="rounded-full bg-ink-900 px-5 py-2 text-sm font-semibold text-paper-50 transition-colors hover:bg-ink-700 disabled:cursor-wait disabled:opacity-60"
               >
-                {t.vinyl.load}
+                {loading ? t.vinyl.loading : t.vinyl.load}
               </button>
             )}
           </div>
