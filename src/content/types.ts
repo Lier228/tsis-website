@@ -1,22 +1,5 @@
 export type Locale = 'kk' | 'ru' | 'en';
 
-export interface GalleryAngle {
-  src: string;
-  altKey: string;
-}
-
-export interface GalleryWork {
-  id: 'cabin' | 'village' | 'music';
-  titleKey: string;
-  angles: GalleryAngle[];
-}
-
-export interface SketchItem {
-  src: string;
-  captionKey: string;
-  altKey: string;
-}
-
 export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown } & {
   meta: { title: string; description: string };
   nav: {
@@ -37,6 +20,8 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
     viewProjects: string;
     contact: string;
     goal: string;
+    pauseMotion: string;
+    resumeMotion: string;
   };
   vinyl: {
     title: string;
@@ -49,6 +34,7 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
     note: string;
   };
   about: {
+    artTitle: string;
     title: string;
     body: string;
     strengthsTitle: string;
@@ -74,6 +60,8 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
     learning: Entry[];
   };
   gallery: {
+    previousWork: string;
+    nextWork: string;
     title: string;
     subtitle: string;
     open: string;
@@ -85,6 +73,8 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
       cabin: Work;
       village: Work;
       music: Work;
+      surge: Work;
+      hornet: Work;
     };
   };
   sketches: {

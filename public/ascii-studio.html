@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cube / Vinyl</title>
+<style>
+:root { color-scheme:dark; --ink:#99ecdb; font-family:system-ui,sans-serif; background:#102220; color:#edf5ef; }
+* { box-sizing:border-box }
+body { margin:0; min-height:100svh; display:grid; place-items:center }
+main { width:min(100%,36rem); padding:16px; }
+header, .controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px }
+header { border-bottom:1px solid #39514d; padding-bottom:8px }
+h1, output, pre { margin:0; font-family:ui-monospace,Consolas,monospace }
+h1 { font-size:1rem; letter-spacing:.04em }
+output { font-size:.8rem; color:#b5c9c4 }
+pre { height:200px; display:grid; place-content:center; font-size:clamp(6px,calc(2.5vw - .85px),12px); line-height:1; color:var(--ink); cursor:pointer; user-select:none; touch-action:manipulation; }
+button { background:#a4ebda; color:#102220; border:0; font:inherit; font-weight:650; padding:8px 12px; cursor:pointer }
+.controls { border-top:1px solid #39514d; padding-top:12px }
+label { font-size:.8rem; display:inline-flex; gap:6px; align-items:center }
+input[type=color] { width:32px; height:30px; padding:0; background:none; border:1px solid #718b84 }
+:focus-visible { outline:2px solid white; outline-offset:3px }
+.sr { position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden }
+@media(min-width:650px) { pre {height:260px;font-size:12px} }
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title"></h1><output id="state" aria-live="polite"></output></header>
+<p id="summary" class="sr"></p>
+<pre id="grid" aria-hidden="true"></pre>
+<div class="controls"><button type="button" id="switch" aria-describedby="summary"></button><label><span id="colourLabel"></span><input id="colour" type="color" value="#99ecdb"></label></div>
+</main>
+<script>
+'use strict';
+const translations = {
+ en:['Cube / Vinyl','Cube','Vinyl record','Show vinyl','Show cube','Colour','A shaded 3D sculpture made of characters. Move the pointer to turn it. Click the artwork or use the button to change shape.'],
+ ru:['Куб / Винил','Куб','Пластинка','Показать пластинку','Показать куб','Цвет','Объёмная фигура из символов со светом и тенью. Движение указателя поворачивает её. Нажмите на фигуру или кнопку, чтобы сменить форму.'],
+ kk:['Текше / Винил','Текше','Күйтабақ','Күйтабақты көрсету','Текшені көрсету','Түс','Таңбалардан құралған жарық пен көлеңкесі бар көлемді пішін. Меңзерді жылжытып бұрыңыз. Пішінді ауыстыру үшін оны немесе батырманы басыңыз.']
+};
+const requested = new URLSearchParams(location.search).get('lang');
+const lang = Object.hasOwn(translations,requested) ? requested : 'en';
+const t = translations[lang];
+const byId = id => document.getElementById(id);
+document.documentElement.lang = lang;
+document.title = byId('title').textContent = t[0];
+byId('colourLabel').textContent=t[5];
+byId('summary').textContent=t[6];
+const grid=byId('grid'), button=byId('switch');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let blend=0, target=0, yaw=.56, pitch=-.35, last=0, frame=0;
+
+// A rounded box and a thin annular cylinder share the same local coordinates.
+function distance(x,y,z,m) {
+  const ax=Math.abs(x)-.61, ay=Math.abs(y)-.61, az=Math.abs(z)-.61;
+  const box=Math.hypot(Math.max(0,ax),Math.max(0,ay),Math.max(0,az))+Math.min(0,Math.max(ax,ay,az))-.035;
+  if(m===0) return box;
+  const radius=Math.hypot(x,y);
+  const disc=Math.max(radius-1.01,.13-radius,Math.abs(z)-.085);
+  return box*(1-m)+disc*m;
+}
+function draw() {
+  const cols=64, rows=24, palette='.:;-+=*#%@';
+  const m=blend*blend*(3-2*blend);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  // Inverse-rotate parallel camera rays and the light into the object's coordinates.
+  const lx=-.48*cy-.78*sy, ly=.41*cp+.48*sy*sp-.78*cy*sp, lz=-.48*sy*cp+.41*sp+.78*cy*cp;
+  const lines=[];
+  for(let row=0;row<rows;row++) {
+    let line='';
+    for(let col=0;col<cols;col++) {
+      const u=(col+.5-cols/2)*.057, v=(rows/2-row-.5)*.098;
+      let depth=1.7, char=' ';
+      for(let step=0;step<48 && depth>-1.55;step++) {
+        const x=cy*u-sy*depth, tilted=sy*u+cy*depth;
+        const y=cp*v+sp*tilted,z=-sp*v+cp*tilted;
+        const d=distance(x,y,z,m);
+        if(d<.0025) {
+          const e=.003, nx=distance(x+e,y,z,m)-distance(x-e,y,z,m);
+          const ny=distance(x,y+e,z,m)-distance(x,y-e,z,m);
+          const nz=distance(x,y,z+e,m)-distance(x,y,z-e,m);
+          const radius=Math.hypot(x,y);
+          const groove=radius<.32 ? .13 : .075*Math.cos(radius*80);
+          const light=.12+.85*(nx*lx+ny*ly+nz*lz)/(Math.hypot(nx,ny,nz)||1)+m*groove;
+          char=palette[Math.round(Math.max(0,Math.min(1,light))*(palette.length-1))];break;
+        }
+        depth-=d;
+      }
+      line+=char;
+    }
+    lines.push(line);
+  }
+  grid.textContent=lines.join('\n');
+}
+function tick(now) {
+  frame=0;
+  const delta=Math.min(64,now-last)/900;
+  last=now;
+  blend=reduced.matches ? target : blend+Math.sign(target-blend)*Math.min(Math.abs(target-blend),delta);
+  draw();
+  if(blend!==target) frame=requestAnimationFrame(tick);
+}
+function schedule() {
+  if(!frame) { last=performance.now(); frame=requestAnimationFrame(tick); }
+}
+function labels() {
+  byId('state').textContent=t[target ? 2 : 1];
+  button.textContent=t[target ? 4 : 3];
+}
+function change() {
+  target=1-target; labels();
+  if(reduced.matches) { blend=target; draw(); } else schedule();
+}
+function lookAt(x, y) {
+  if(reduced.matches) return;
+  const rect = grid.getBoundingClientRect();
+  yaw = Math.atan2(x - rect.left - rect.width / 2, rect.width * .7);
+  pitch = Math.atan2(y - rect.top - rect.height / 2, rect.height * .85);
+  if(blend === target) schedule();
+}
+document.addEventListener('pointermove', event => {
+  if(event.pointerType !== 'touch') lookAt(event.clientX, event.clientY);
+});
+window.addEventListener('message', event => {
+  if(window.parent === window || event.source !== window.parent || event.origin !== location.origin) return;
+  const data = event.data;
+  if(data?.type === 'about-pointer' && Number.isFinite(data.x) && Number.isFinite(data.y)) lookAt(data.x, data.y);
+});
+grid.addEventListener('click',change);
+button.addEventListener('click',change);
+byId('colour').addEventListener('input',e=>document.documentElement.style.setProperty('--ink',e.target.value));
+reduced.addEventListener('change',()=>{if(reduced.matches){blend=target;yaw=.56;pitch=-.35;draw()}});
+labels();draw();
+</script>
+</body>
+</html>

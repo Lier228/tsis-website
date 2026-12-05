@@ -16,11 +16,13 @@ function LangSelector() {
         <button
           key={code}
           onClick={() => setLocale(code)}
+          lang={code}
+          aria-label={{ kk: 'Қазақша', ru: 'Русский', en: 'English' }[code]}
           aria-pressed={locale === code}
           className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
             locale === code
               ? 'bg-ink-900 text-paper-50'
-              : 'text-ink-400 hover:text-ink-800'
+              : 'text-ink-600 hover:text-ink-800'
           }`}
         >
           {code}
@@ -34,7 +36,7 @@ export function SiteHeader() {
   const { t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -67,7 +69,7 @@ export function SiteHeader() {
     { id: 'contact', label: t.nav.contact },
   ];
 
-  // Scroll first, then update the hash without jumping, then close the menu —
+  // Scroll first, then update the hash without jumping, then close the menu вЂ”
   // closing before the scroll starts would cancel smooth scrolling.
   const handleMobileNav = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -81,14 +83,14 @@ export function SiteHeader() {
   };
 
   return (
-    <header
+    <header ref={menuRef}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled ? 'bg-paper-50/95 shadow-sm backdrop-blur' : 'bg-paper-50'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a href="#home" className="font-display text-lg font-semibold tracking-tight">
-          Madiyar Semey
+          {t.hero.name}
         </a>
 
         <nav aria-label={t.nav.home} className="hidden items-center gap-6 md:flex">
@@ -104,7 +106,7 @@ export function SiteHeader() {
           <LangSelector />
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden" ref={menuRef}>
+        <div className="flex items-center gap-2 md:hidden">
           <LangSelector />
           <button
             onClick={() => setMenuOpen((o) => !o)}

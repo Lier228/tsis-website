@@ -16,6 +16,8 @@ export default {
     closeMenu: 'Close menu',
   },
   hero: {
+    pauseMotion: 'Pause background',
+    resumeMotion: 'Resume background',
     name: 'Madiyar Semey',
     role: 'Junior Java Backend Developer',
     intro:
@@ -25,7 +27,7 @@ export default {
     goal: 'Goal: find a Java backend internship',
   },
   vinyl: {
-    title: 'On the record player',
+    title: 'My Spotify playlist',
     subtitle: 'A playlist I keep on while coding',
     load: 'Load player',
     loading: 'Loading player…',
@@ -35,6 +37,7 @@ export default {
     note: 'Playback is provided by Spotify and starts silent. Nothing loads until you press the button.',
   },
   about: {
+    artTitle: 'Interactive ASCII sculpture: cube and vinyl record',
     title: 'About',
     body: 'I am a Computer Engineering student at KBTU working toward backend development in Java. Most of my practice comes from BITLAB Academy courses and team projects at the university, where I have built REST services, worked with PostgreSQL, and learned to review code with others.',
     strengthsTitle: 'Where I am strongest',
@@ -78,7 +81,7 @@ export default {
     educationTitle: 'Education',
     learningTitle: 'Selected Learning',
     learningNote:
-      'Courses and practice I have taken on my own; these are not all KBTU subjects.',
+      'Topics from my coursework and independent practice.',
     education: [
       {
         title: 'KBTU — Kazakh-British Technical University',
@@ -109,6 +112,8 @@ export default {
     ],
   },
   gallery: {
+    previousWork: 'Previous project',
+    nextWork: 'Next project',
     title: 'Creative Work',
     subtitle: '3D scenes made in Autodesk 3ds Max, and sketches on paper',
     open: 'Open',
@@ -117,31 +122,31 @@ export default {
     next: 'Next angle',
     angleOf: (a: number, n: number) => `Angle ${a} of ${n}`,
     works: {
+      surge: { title: 'Surge', angles: ['Surge raising one robotic hand'] },
+      hornet: { title: 'Hornet', angles: ['Hornet holding a needle'] },
       cabin: {
         title: 'Woodland Cabin',
         angles: [
-          'Woodland Cabin — front view of the cabin and clearing',
-          'Woodland Cabin — side view of the timber walls',
-          'Woodland Cabin — rear view of the roof and trees',
-          'Woodland Cabin — detail of the entrance and steps',
+          "Wooden cabin among pine trees on a grassy island",
         ],
       },
       village: {
         title: 'Winter Village at Night',
         angles: [
-          'Winter Village at Night — village lit under a dark sky',
-          'Winter Village at Night — street view with lit windows',
-          'Winter Village at Night — rooftops under snow',
-          'Winter Village at Night — wide view of the whole scene',
+          "Snowy village houses under a starry sky",
+          "Wide view of the village among snow-covered clearings and fir trees",
+          "Street view of the inn and shop along the snowy road",
         ],
       },
       music: {
         title: 'Music Room Interior',
         angles: [
-          'Music Room Interior — room with piano and seating',
-          'Music Room Interior — view toward the window',
-          'Music Room Interior — wall with posters and shelf',
-          'Music Room Interior — corner with the instrument',
+          "Teal chairs, a potted cactus and a basketball in the music room",
+          'Overhead room layout',
+          'Flag and character standee',
+          'Speaker wall and chairs',
+          'Projection screen and media shelves',
+          'Bed and framed portraits',
         ],
       },
     },
@@ -155,14 +160,14 @@ export default {
     next: 'Next sketch',
     counterOf: (a: number, n: number) => `Sketch ${a} of ${n}`,
     items: [
-      { caption: 'Sketch 1', alt: 'Sketch 1 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 2', alt: 'Sketch 2 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 3', alt: 'Sketch 3 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 4', alt: 'Sketch 4 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 5', alt: 'Sketch 5 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 6', alt: 'Sketch 6 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 7', alt: 'Sketch 7 — pencil drawing from my sketchbook' },
-      { caption: 'Sketch 8', alt: 'Sketch 8 — pencil drawing from my sketchbook' },
+      { caption: "Blue Glasses", alt: "Portrait with pale hair and round blue glasses" },
+      { caption: "Character with a Bowl", alt: "Orange-haired character with pointed ears holding a bowl" },
+      { caption: "Stylized Fox", alt: "Pencil drawing of a seated fox with several tails" },
+      { caption: "Expression Studies", alt: "Two pencil portraits with different expressions" },
+      { caption: "Cloaked Character", alt: "Cloaked figure with a flower in its hair" },
+      { caption: "Hand Gesture Studies", alt: "Pencil studies of four hand gestures" },
+      { caption: "Open Hand Study", alt: "Drawing of an open hand with construction lines" },
+      { caption: "Rounded Cat", alt: "Rounded cat with pointed ears and a shaded shadow" },
     ],
   },
   contact: {

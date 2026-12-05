@@ -30,8 +30,8 @@ src/
       kk.ts                     Kazakh
   components/
     SiteHeader.tsx              Fixed nav, mobile menu, KK/RU/EN selector
-    Hero.tsx                    Name, role, intro, CTAs + vinyl card
-    VinylPlayer.tsx             Opt-in Spotify embed + CSS vinyl
+    Hero.tsx                    Name, role, intro, CTAs + playlist
+    SpotifyPlayer.tsx           Opt-in Spotify playlist
     About.tsx                   About + useReveal hook (scroll entrance)
     Projects.tsx                Three Java projects with repo links
     Experience.tsx              Education, BITLAB, Selected Learning
@@ -39,28 +39,19 @@ src/
     LightboxViewer.tsx          Shared modal viewer (angles & sketches)
     Contact.tsx                 Email/GitHub/privacy + footer
   assets/
-    gallery/                    3D renders (4 angle placeholders per work)
-    sketches/                   Sketch scans (8 placeholders)
+    gallery/                    3D renders (cabin and winter village web images)
+    sketches/                   Sketch scans (eight original drawings)
 ```
 
-## Replacing placeholder artwork
+## Local iteration after Bolt export
 
-1. Add your files anywhere under `src/assets/` (keep or change filenames).
-2. Open **`src/assets.ts`** — every image the site shows is imported and mapped
-   there, in one place. Update the imports (and delete the SVG placeholders).
-3. Captions, alt text, and titles per image live in
-   `src/content/locales/{en,ru,kk}.ts` under `gallery.works.*.angles` and
-   `sketches.items`. Update those to match the real artwork.
-4. Run `npm run build` to confirm nothing is broken.
-
-The vinyl sleeve is CSS (`VinylPlayer.tsx`). Swap it for an `<img>` of the
-approved cover inside the sleeve container when artwork is supplied.
+The initial build and first fixes were made in Bolt. The exported project was continued locally with Codex. The hero uses the music room render. The gallery manifest in `src/assets.ts` contains five original render views and eight drawings with captions in the three locale files. Run `npm ci` before the commands above.
 
 ## Deployment (InfinityFree)
 
 `npm run build` produces a static `dist/` folder. Upload the *contents* of
 `dist/` (including the `.htaccess`-free, plain files) to `htdocs/`. Because this
-is a single page with hash-free anchors, no server config is needed. Rebuild and
+is a single page with section anchors, no server config is needed. Rebuild and
 re-upload after any content change.
 
 ## Localization notes (pending owner review)
@@ -71,16 +62,6 @@ by the owner yet**. When editing, keep the three files structurally identical �
 
 ## Known gaps / to review before publication
 
-- Gallery and sketch images are generated SVG placeholders; real renders and
-  scans have not been uploaded yet. Specifically still missing (named in the
-  owner's asset plan):
-  - Woodland Cabin — render 1 (cover + angle group)
-  - Winter Village at Night — render 3 (cover + angle group)
-  - Music Room Interior — render 1 (cover + angle group)
-  - All eight sketch scans (to be placed in 01–08 order, with accurate
-    localized captions once the files arrive; captions are placeholder text
-    until then).
 - Source and publication rights for reused 3ds Max models, textures, posters,
   and screen artwork still need checking.
-- Vinyl sleeve artwork not yet supplied; CSS stand-in is in place.
 - Translations in all three locales are pending owner review.

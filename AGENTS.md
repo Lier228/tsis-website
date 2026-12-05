@@ -32,7 +32,7 @@ only. Deployment target is static file hosting (InfinityFree).
   the sketch grid. Don't build a second modal; extend the item shape instead.
 - **Reduced motion is a feature, not an afterthought.** Any new animation must
   have a `prefers-reduced-motion` fallback in `src/index.css` (see the
-  existing `.reveal`, `.vinyl-disc`, `.crossfade-layer` rules).
+  existing `.reveal` and `.crossfade-layer` rules).
 - No emojis, no purple/indigo themes, icons come from `lucide-react`.
 
 ## Acceptance checks
@@ -52,7 +52,6 @@ Manual checks for content/UI changes:
 - [ ] Gallery cards and sketches open the viewer; Escape closes it; focus
       returns to the originating card; Previous/Next work by click, touch
       swipe, and arrow keys.
-- [ ] The Spotify embed loads only after the visitor presses the button, and
-      the vinyl record spins only while Spotify reports active playback.
+- [ ] The Spotify embed loads only after the visitor presses the button. The direct playlist link stays available.
 - [ ] The page is usable at 360px, 768px, and 1440px widths.
 - [ ] All three locale files still match the `Dict` shape exactly.
