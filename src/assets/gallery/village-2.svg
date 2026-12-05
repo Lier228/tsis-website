@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#1d1d1d"/>
+  <rect x="1" y="1" width="1198" height="798" fill="none" stroke="#5a5a5a" stroke-width="2"/>
+  <text x="600" y="330" font-family="Georgia, serif" font-size="56" fill="#f2f0ea" text-anchor="middle" font-style="italic">Winter Village at Night</text>
+  <text x="600" y="400" font-family="monospace" font-size="32" fill="#a8a289" text-anchor="middle">autodesk 3ds max</text>
+  <text x="600" y="560" font-family="monospace" font-size="24" fill="#8a8a8a" text-anchor="middle">angle</text>
+  <text x="600" y="620" font-family="monospace" font-size="20" fill="#8a8a8a" text-anchor="middle">angle 2 of {group}</text>
+  <text x="600" y="720" font-family="monospace" font-size="18" fill="#5a5a5a" text-anchor="middle">PLACEHOLDER — replace with the supplied render</text>
+</svg>
