@@ -1,3 +1,4 @@
+import { AsciiRain } from './AsciiRain';
 import { useRef, type PointerEvent } from 'react';
 import { useLocale } from '@/content/LocaleContext';
 import { useReveal } from '@/hooks/useReveal';
@@ -18,7 +19,8 @@ export function About() {
   }
 
   return (
-    <section id="about" onPointerMove={turnSculpture} className="border-t border-ink-200 py-20 md:py-28">
+    <section id="about" onPointerMove={turnSculpture} className="relative isolate border-t border-ink-200 py-20 md:py-28">
+      <AsciiRain />
       <div ref={ref} className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-x-12 md:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] md:gap-x-20">
           <div className="lg:contents">
@@ -32,8 +34,8 @@ export function About() {
               <div className="portrait-wrap" onPointerMove={event => {
                 if (event.pointerType === 'touch') return;
                 const box = event.currentTarget.getBoundingClientRect();
-                event.currentTarget.style.setProperty('--tilt-y', ((event.clientX - box.left) / box.width * 24 - 12) + 'deg');
-                event.currentTarget.style.setProperty('--tilt-x', (10 - (event.clientY - box.top) / box.height * 20) + 'deg');
+                event.currentTarget.style.setProperty('--tilt-y', ((event.clientX - box.left) / box.width * 32 - 16) + 'deg');
+                event.currentTarget.style.setProperty('--tilt-x', (14 - (event.clientY - box.top) / box.height * 28) + 'deg');
               }} onPointerLeave={event => {
                 event.currentTarget.style.removeProperty('--tilt-y');
                 event.currentTarget.style.removeProperty('--tilt-x');

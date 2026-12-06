@@ -1,4 +1,5 @@
 import { SiteHeader } from './components/SiteHeader';
+import { CursorHalo } from './components/CursorHalo';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
@@ -10,6 +11,7 @@ import { LocaleProvider } from './content/LocaleContext';
 function Page() {
   return (
     <div className="min-h-screen">
+      <CursorHalo />
       <SiteHeader />
       <main>
         <Hero />
@@ -31,3 +33,4 @@ export default function App() {
     </LocaleProvider>
   );
 }
+

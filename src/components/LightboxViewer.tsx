@@ -58,7 +58,15 @@ export function LightboxViewer({ items, index, onClose, onNavigate, counterKind 
     // follows the Prev/Next buttons and would steal Escape's return target.
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      opener?.focus({ preventScroll: true });
+    };
+  }, []);
+
+  useEffect(() => {
 
     const prev = () => navigate(index === 0 ? items.length - 1 : index - 1);
     const next = () => navigate(index === items.length - 1 ? 0 : index + 1);
@@ -90,13 +98,8 @@ export function LightboxViewer({ items, index, onClose, onNavigate, counterKind 
     };
 
     document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-      opener?.focus();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, items.length, onClose]);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [index, items.length, navigate, onClose]);
 
   if (!item) return null;
 

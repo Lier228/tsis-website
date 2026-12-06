@@ -41,6 +41,7 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
     strengths: string[];
   };
   projects: {
+    technologies: string;
     title: string;
     subtitle: string;
     sourceCode: string;
@@ -60,6 +61,8 @@ export type Dict = { [K in keyof typeof import('./locales/en').default]: unknown
     learning: Entry[];
   };
   gallery: {
+    resumeRotation: string;
+    pauseRotation: string;
     previousWork: string;
     nextWork: string;
     title: string;

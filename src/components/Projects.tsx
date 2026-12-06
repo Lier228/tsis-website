@@ -1,4 +1,5 @@
-import { ExternalLink } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ExternalLink, Github } from 'lucide-react';
 import { useLocale } from '@/content/LocaleContext';
 import { useReveal } from '@/hooks/useReveal';
 
@@ -11,6 +12,27 @@ const repos = {
 export function Projects() {
   const { t } = useLocale();
   const ref = useReveal<HTMLDivElement>();
+  const ledge = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ledge.current!;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - el.getBoundingClientRect().top) / (window.innerHeight * 0.27)));
+      el.style.setProperty('--cat-offset', (1 - progress) * 105 + '%');
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
   const items = [t.projects.items.lms, t.projects.items.ranobe, t.projects.items.oop];
   const keys = ['lms', 'ranobe', 'oop'] as const;
 
@@ -24,12 +46,13 @@ export function Projects() {
           <p className="mt-3 text-lg text-ink-500">{t.projects.subtitle}</p>
         </div>
 
-        <div className="mt-12 space-y-6">
+        <div className="project-branch mt-12 space-y-6">
           {items.map((p, i) => (
             <article
               key={keys[i]}
               className="group rounded-2xl border border-ink-200 bg-paper-100 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink-400 hover:shadow-lg sm:p-8"
             >
+              <span aria-hidden="true" className="commit-node" />
               <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-widest text-accent">
@@ -39,7 +62,7 @@ export function Projects() {
                     {p.title}
                   </h3>
                   <p className="mt-3 max-w-2xl leading-relaxed text-ink-600">{p.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={t.projects.technologies}>
                     {p.tags.map((tag) => (
                       <li
                         key={tag}
@@ -62,6 +85,9 @@ export function Projects() {
               </div>
             </article>
           ))}
+        </div>
+        <div ref={ledge} className="cat-ledge" aria-hidden="true">
+          <Github focusable="false" />
         </div>
       </div>
     </section>

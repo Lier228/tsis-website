@@ -1,5 +1,7 @@
 import render0 from './assets/gallery/surge.webp';
 import render1 from './assets/gallery/hornet.webp';
+import hornetFirst from './assets/gallery/hornet-first.webp';
+import hornetThird from './assets/gallery/hornet-third.webp';
 import render2 from './assets/gallery/room-overhead.webp';
 import render3 from './assets/gallery/room-flag.webp';
 import render4 from './assets/gallery/room-speakers.webp';
@@ -24,7 +26,7 @@ export const galleryWorks = [
   { id: 'village', angles: [village0, village1, village2] },
   { id: 'music', angles: [music0, render2, render3, render4, render5, render6] },
   { id: 'surge', angles: [render0] },
-  { id: 'hornet', angles: [render1] },
+  { id: 'hornet', angles: [render1, hornetFirst, hornetThird] },
 ] as const;
 
 export const sketches = [

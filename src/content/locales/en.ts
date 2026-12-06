@@ -49,6 +49,7 @@ export default {
     ],
   },
   projects: {
+    technologies: 'Technologies',
     title: 'Projects',
     subtitle: 'Three projects that show how I work',
     sourceCode: 'View source on GitHub',
@@ -112,6 +113,8 @@ export default {
     ],
   },
   gallery: {
+    resumeRotation: 'Resume carousel rotation',
+    pauseRotation: 'Pause carousel rotation',
     previousWork: 'Previous project',
     nextWork: 'Next project',
     title: 'Creative Work',
@@ -123,7 +126,7 @@ export default {
     angleOf: (a: number, n: number) => `Angle ${a} of ${n}`,
     works: {
       surge: { title: 'Surge', angles: ['Surge raising one robotic hand'] },
-      hornet: { title: 'Hornet', angles: ['Hornet holding a needle'] },
+      hornet: { title: 'Hornet', angles: ['Hornet holding a needle', 'Hornet, second view', 'Hornet, third view'] },
       cabin: {
         title: 'Woodland Cabin',
         angles: [
@@ -180,6 +183,6 @@ export default {
       'This site stores nothing about you. There are no forms, analytics, or cookies — the only thing saved locally in your browser is your language choice. The Spotify player loads only after you press the button, and then Spotify’s own terms apply to playback.',
   },
   footer: {
-    rights: 'Built as a static site. © 2025 Madiyar Semey.',
+    rights: 'Built as a static site. © 2026 Madiyar Semey.',
   },
 };

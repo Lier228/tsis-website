@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocale } from '@/content/LocaleContext';
 import { galleryWorks, sketches } from '@/assets';
 import { useReveal } from '@/hooks/useReveal';
+import { AngleSheet } from './AngleSheet';
 import { LightboxViewer, type ViewerItem } from './LightboxViewer';
 
 export function Gallery() {
@@ -13,6 +14,8 @@ export function Gallery() {
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const count = galleryWorks.length;
+  const [preview, setPreview] = useState({ id: '', index: 0 });
+  const [sheet, setSheet] = useState<{ items: ViewerItem[]; title: string; opener: HTMLButtonElement } | null>(null);
   function shift(step: number) { setFirst(i => (i + step + count) % count); }
   const [viewer, setViewer] = useState<{
     items: ViewerItem[];
@@ -28,22 +31,22 @@ export function Gallery() {
   }, []);
 
   useEffect(() => {
-    if (paused || hover || focused || viewer || reduced) return;
+    if (paused || hover || focused || viewer || sheet || reduced) return;
     const timer = window.setInterval(() => {
       const rect = ref.current?.getBoundingClientRect();
       if (!document.hidden && rect && rect.top < innerHeight && rect.bottom > 0) setFirst(i => (i + 1) % count);
     }, 4800);
     return () => clearInterval(timer);
-  }, [paused, hover, focused, viewer, reduced, count, ref]);
+  }, [paused, hover, focused, viewer, sheet, reduced, count, ref]);
 
-  const openWork = (workId: (typeof galleryWorks)[number]['id'], angle: number) => {
+  const openWork = (workId: (typeof galleryWorks)[number]['id'], opener: HTMLButtonElement) => {
     const work = galleryWorks.find((w) => w.id === workId)!;
     const items: ViewerItem[] = work.angles.map((a, i) => ({
       src: a,
       alt: t.gallery.works[workId].angles[i],
       caption: `${t.gallery.works[workId].title} — ${t.gallery.angleOf(i + 1, work.angles.length)}`,
     }));
-    setViewer({ items, index: angle, kind: 'angle' });
+    setSheet({items, title: t.gallery.works[workId].title, opener});
   };
 
   const openSketch = (i: number) => {
@@ -81,19 +84,26 @@ export function Gallery() {
           <button className="work-prev" aria-label={t.gallery.previousWork} onClick={() => shift(-1)}>←</button>
           <span>{first + 1} / {count}</span>
           <button className="work-next" aria-label={t.gallery.nextWork} onClick={() => shift(1)}>→</button>
-          {!reduced && <button aria-label={paused ? t.vinyl.play : t.vinyl.pause} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? '▶' : 'Ⅱ'}</button>}
+          {!reduced && <button aria-label={paused ? t.gallery.resumeRotation : t.gallery.pauseRotation} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? '▶' : 'Ⅱ'}</button>}
         </div>
         <div className="work-slides">
           {[0, 1, 2].map(offset => galleryWorks[(first + offset) % count]).map((work) => (
             <button
               key={work.id}
-              onClick={() => openWork(work.id, 0)}
+              onClick={e => openWork(work.id, e.currentTarget)}
+              onPointerMove={e => {
+                if (e.pointerType === 'touch' || work.angles.length === 1) return;
+                const r = e.currentTarget.getBoundingClientRect();
+                const index = Math.max(0, Math.min(work.angles.length - 1, Math.floor((e.clientX - r.left) / r.width * work.angles.length)));
+                if (preview.id !== work.id || preview.index !== index) setPreview({ id: work.id, index });
+              }}
+              onPointerLeave={() => setPreview({ id: '', index: 0 })}
               className="group relative overflow-hidden rounded-xl bg-ink-900 text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               aria-label={`${t.gallery.works[work.id].title} — ${t.gallery.open}`}
             >
               <img
-                src={work.angles[0]}
-                alt={t.gallery.works[work.id].angles[0]}
+                src={work.angles[preview.id === work.id ? preview.index : 0]}
+                alt={t.gallery.works[work.id].angles[preview.id === work.id ? preview.index : 0]}
                 className="aspect-[3/2] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                 loading="lazy"
               />
@@ -102,9 +112,10 @@ export function Gallery() {
                   {t.gallery.works[work.id].title}
                 </h4>
                 <p className="mt-0.5 text-xs text-paper-400">
-                  {work.angles.length > 1 && t.gallery.angleOf(1, work.angles.length) + ' · '}{t.gallery.open}
+                  {work.angles.length > 1 && t.gallery.angleOf((preview.id === work.id ? preview.index : 0) + 1, work.angles.length) + ' · '}{t.gallery.open}
                 </p>
               </div>
+              {work.angles.length > 1 && <span className="angle-meter" aria-hidden="true">{work.angles.map((src, i) => <i key={src} data-current={i === (preview.id === work.id ? preview.index : 0)} />)}</span>}
             </button>
           ))}
         </div>
@@ -136,6 +147,7 @@ export function Gallery() {
         </div>
       </div>
 
+      {sheet && <AngleSheet {...sheet} onClose={() => setSheet(null)} />}
       {viewer && (
         <LightboxViewer
           items={viewer.items}

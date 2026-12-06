@@ -51,6 +51,7 @@ const ru: Dict = {
     ],
   },
   projects: {
+    technologies: 'Технологии',
     title: 'Проекты',
     subtitle: 'Три проекта, которые показывают мой подход к работе',
     sourceCode: 'Исходный код на GitHub',
@@ -113,6 +114,8 @@ const ru: Dict = {
     ],
   },
   gallery: {
+    resumeRotation: 'Продолжить автопрокрутку',
+    pauseRotation: 'Приостановить автопрокрутку',
     previousWork: 'Предыдущая работа',
     nextWork: 'Следующая работа',
     title: 'Творчество',
@@ -124,7 +127,7 @@ const ru: Dict = {
     angleOf: (a: number, n: number) => `Ракурс ${a} из ${n}`,
     works: {
       surge: { title: 'Surge', angles: ['Surge с поднятой рукой'] },
-      hornet: { title: 'Hornet', angles: ['Hornet с иглой'] },
+      hornet: { title: 'Hornet', angles: ['Hornet с иглой', 'Hornet, второй ракурс', 'Hornet, третий ракурс'] },
       cabin: {
         title: 'Лесной домик',
         angles: [
@@ -181,7 +184,7 @@ const ru: Dict = {
       'Сайт ничего о вас не сохраняет: нет форм, аналитики или cookie — единственное, что хранится локально в браузере, это выбранный язык. Плеер Spotify загружается только после нажатия кнопки, а затем при воспроизведении действуют условия Spotify.',
   },
   footer: {
-    rights: 'Собрано как статический сайт. © 2025 Мадияр Семей.',
+    rights: 'Собрано как статический сайт. © 2026 Мадияр Семей.',
   },
 };
 

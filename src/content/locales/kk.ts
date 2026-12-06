@@ -51,6 +51,7 @@ const kk: Dict = {
     ],
   },
   projects: {
+    technologies: 'Технологиялар',
     title: 'Жобалар',
     subtitle: 'Жұмыс тәжірибемді көрсететін үш жоба',
     sourceCode: 'GitHub-те бастапқы кодты көру',
@@ -113,6 +114,8 @@ const kk: Dict = {
     ],
   },
   gallery: {
+    resumeRotation: 'Автоматты айналдыруды жалғастыру',
+    pauseRotation: 'Автоматты айналдыруды кідірту',
     previousWork: 'Алдыңғы жұмыс',
     nextWork: 'Келесі жұмыс',
     title: 'Шығармашылық',
@@ -124,7 +127,7 @@ const kk: Dict = {
     angleOf: (a: number, n: number) => `${a}-ракурс, барлығы ${n}`,
     works: {
       surge: { title: 'Surge', angles: ['Қолын көтерген Surge'] },
-      hornet: { title: 'Hornet', angles: ['Ине ұстаған Hornet'] },
+      hornet: { title: 'Hornet', angles: ['Ине ұстаған Hornet', 'Hornet, екінші көрініс', 'Hornet, үшінші көрініс'] },
       cabin: {
         title: 'Ормандағы үй',
         angles: [
@@ -172,16 +175,16 @@ const kk: Dict = {
     ],
   },
   contact: {
-    title: 'Байланыс және құпиялық',
+    title: 'Байланыс және құпиялылық',
     subtitle: 'Менімен тезірек байланысудың жолы — электрондық пошта.',
     email: 'Эл. пошта',
     github: 'GitHub',
-    privacyTitle: 'Құпиялық',
+    privacyTitle: 'Құпиялылық',
     privacyBody:
       'Бұл сайт сіз туралы ештеңе сақтамайды: форма, аналитика немесе cookie жоқ — браузеріңізде сақталатын жалғыз нәрсе — таңдалған тіл. Spotify ойнатқышы батырманы басқаннан кейін ғана жүктеледі, одан кейінгі ойнатуға Spotify-ның өз шарттары қолданылады.',
   },
   footer: {
-    rights: 'Статикалық сайт ретінде жасалған. © 2025 Мадияр Семей.',
+    rights: 'Статикалық сайт ретінде жасалған. © 2026 Мадияр Семей.',
   },
 };
 

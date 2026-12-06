@@ -11,7 +11,7 @@ const STORAGE_KEY = 'portfolio-locale';
 function initialLocale(): Locale {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && saved in dicts) return saved as Locale;
+    if (saved && Object.prototype.hasOwnProperty.call(dicts, saved)) return saved as Locale;
   } catch {
     // localStorage unavailable — fall through to default
   }
@@ -63,3 +63,4 @@ export function useLocale() {
 }
 
 export type { Dict, Locale };
+
